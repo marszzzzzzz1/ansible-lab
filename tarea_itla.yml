@@ -1,0 +1,44 @@
+---
+- name: Tarea ITLA en todos los servidores
+  hosts: servers
+  become: yes
+
+  tasks:
+
+    - name: Actualizar paquetes APT
+      apt:
+        update_cache: yes
+        upgrade: yes
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+        shell: /bin/bash
+        create_home: yes
+
+    - name: Crear carpeta /home/itla/app
+      file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: '0755'
+
+    - name: Crear archivo hola.txt dentro de /home/itla/app
+      copy:
+        content: "Hola, ITLA!"
+        dest: /home/itla/app/hola.txt
+        owner: itla
+        group: itla
+        mode: '0644'
+
+    - name: Instalar cowsay
+      apt:
+        name: cowsay
+        state: present
+
+    - name: Instalar htop
+      apt:
+        name: htop
+        state: present

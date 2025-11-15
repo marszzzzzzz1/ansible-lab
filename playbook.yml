@@ -1,0 +1,35 @@
+---
+- name: Configurar servidores Ubuntu
+  hosts: servers
+  become: yes
+  tasks:
+
+    - name: Actualizar paquetes del sistema
+      apt:
+        update_cache: yes
+        upgrade: yes
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+
+    - name: Crear carpeta /app
+      file:
+        path: /app
+        state: directory
+
+    - name: Crear archivo hola.txt
+      copy:
+        dest: /app/hola.txt
+        content: "Hola desde Ansible\n"
+
+    - name: Instalar cowsay
+      apt:
+        name: cowsay
+        state: present
+
+    - name: Instalar htop
+      apt:
+        name: htop
+        state: present
